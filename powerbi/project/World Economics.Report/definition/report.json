@@ -1,0 +1,219 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU12",
+      "reportVersionAtImport": {
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "WorldAtlas01.json",
+      "reportVersionAtImport": {
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU12",
+          "path": "BaseThemes/Fluent2-CY26SU12.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "emblem.png",
+          "path": "emblem.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_baby_teal.png",
+          "path": "icon_baby_teal.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_bolt_teal.png",
+          "path": "icon_bolt_teal.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_briefcase_alert.png",
+          "path": "icon_briefcase_alert.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_briefcase_teal.png",
+          "path": "icon_briefcase_teal.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_briefcase.png",
+          "path": "icon_briefcase.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_cap_teal.png",
+          "path": "icon_cap_teal.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_coins_alert.png",
+          "path": "icon_coins_alert.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_dollar.png",
+          "path": "icon_dollar.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_down_alert.png",
+          "path": "icon_down_alert.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_down_teal.png",
+          "path": "icon_down_teal.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_globe_teal.png",
+          "path": "icon_globe_teal.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_globe.png",
+          "path": "icon_globe.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_growth_teal.png",
+          "path": "icon_growth_teal.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_growth.png",
+          "path": "icon_growth.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_heart_teal.png",
+          "path": "icon_heart_teal.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_heart.png",
+          "path": "icon_heart.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_parliament_teal.png",
+          "path": "icon_parliament_teal.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_people_alert.png",
+          "path": "icon_people_alert.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_people_teal.png",
+          "path": "icon_people_teal.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_people.png",
+          "path": "icon_people.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_rank_teal.png",
+          "path": "icon_rank_teal.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_rank.png",
+          "path": "icon_rank.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_scale.png",
+          "path": "icon_scale.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_wifi_teal.png",
+          "path": "icon_wifi_teal.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_wifi.png",
+          "path": "icon_wifi.png",
+          "type": "Image"
+        },
+        {
+          "name": "page_bg.png",
+          "path": "page_bg.png",
+          "type": "Image"
+        },
+        {
+          "name": "WorldAtlas01.json",
+          "path": "WorldAtlas01.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

@@ -1,0 +1,944 @@
+table 'Development Indicators'
+	lineageTag: 76669863-3791-4625-a4ee-cdf18a2530c1
+
+	/// Year the GDP measures report. The selected year, or when several are selected the latest with at least 100 countries reporting.
+	measure 'GDP Data Year' =
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Year]), "@n", CALCULATE(COUNT('Development Indicators'[GDP (USD)]), ALLEXCEPT('Development Indicators', 'Development Indicators'[Year])))
+			RETURN IF(HASONEVALUE('Development Indicators'[Year]), SELECTEDVALUE('Development Indicators'[Year]), COALESCE(MAXX(FILTER(_t, [@n] >= 100), 'Development Indicators'[Year]), MAXX(FILTER(_t, [@n] > 0), 'Development Indicators'[Year])))
+		formatString: 0
+		displayFolder: 0 Data Years
+		lineageTag: 9faaa33e-9feb-4bc4-8781-b7aa3181e81e
+
+	/// Year the birth and death rate measures report. The selected year, or the latest with at least 100 countries reporting.
+	measure 'Vital Rates Data Year' =
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Year]), "@n", CALCULATE(COUNT('Development Indicators'[Birth rate, crude (per 1,000 people)]), ALLEXCEPT('Development Indicators', 'Development Indicators'[Year])))
+			RETURN IF(HASONEVALUE('Development Indicators'[Year]), SELECTEDVALUE('Development Indicators'[Year]), COALESCE(MAXX(FILTER(_t, [@n] >= 100), 'Development Indicators'[Year]), MAXX(FILTER(_t, [@n] > 0), 'Development Indicators'[Year])))
+		formatString: 0
+		displayFolder: 0 Data Years
+		lineageTag: 6a1088c1-55d5-4406-ae00-84d9edef7e1a
+
+	/// Year the life expectancy measures report. The selected year, or the latest with at least 100 countries reporting.
+	measure 'Life Expectancy Data Year' =
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Year]), "@n", CALCULATE(COUNT('Development Indicators'[Life expectancy at birth (years)]), ALLEXCEPT('Development Indicators', 'Development Indicators'[Year])))
+			RETURN IF(HASONEVALUE('Development Indicators'[Year]), SELECTEDVALUE('Development Indicators'[Year]), COALESCE(MAXX(FILTER(_t, [@n] >= 100), 'Development Indicators'[Year]), MAXX(FILTER(_t, [@n] > 0), 'Development Indicators'[Year])))
+		formatString: 0
+		displayFolder: 0 Data Years
+		lineageTag: 70dea366-3ee6-49f0-baab-7cb647c4c4f4
+
+	/// Year the infant mortality measures report. The selected year, or the latest with at least 100 countries reporting.
+	measure 'Infant Mortality Data Year' =
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Year]), "@n", CALCULATE(COUNT('Development Indicators'[Infant mortality rate (per 1,000 live births)]), ALLEXCEPT('Development Indicators', 'Development Indicators'[Year])))
+			RETURN IF(HASONEVALUE('Development Indicators'[Year]), SELECTEDVALUE('Development Indicators'[Year]), COALESCE(MAXX(FILTER(_t, [@n] >= 100), 'Development Indicators'[Year]), MAXX(FILTER(_t, [@n] > 0), 'Development Indicators'[Year])))
+		formatString: 0
+		displayFolder: 0 Data Years
+		lineageTag: fae536c0-830e-4542-857e-c5b7c081fbe4
+
+	/// Year the population density measures report. The selected year, or the latest with at least 100 countries reporting.
+	measure 'Population Density Data Year' =
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Year]), "@n", CALCULATE(COUNT('Development Indicators'[Population density (people per sq. km of land area)]), ALLEXCEPT('Development Indicators', 'Development Indicators'[Year])))
+			RETURN IF(HASONEVALUE('Development Indicators'[Year]), SELECTEDVALUE('Development Indicators'[Year]), COALESCE(MAXX(FILTER(_t, [@n] >= 100), 'Development Indicators'[Year]), MAXX(FILTER(_t, [@n] > 0), 'Development Indicators'[Year])))
+		formatString: 0
+		displayFolder: 0 Data Years
+		lineageTag: 5c0b9fc1-7bc7-47ee-8c6e-56402b8345f1
+
+	/// Year the internet measures report. The selected year, or the latest with at least 100 countries reporting (2018 has only 72).
+	measure 'Internet Data Year' =
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Year]), "@n", CALCULATE(COUNT('Development Indicators'[Individuals using the Internet (% of population)]), ALLEXCEPT('Development Indicators', 'Development Indicators'[Year])))
+			RETURN IF(HASONEVALUE('Development Indicators'[Year]), SELECTEDVALUE('Development Indicators'[Year]), COALESCE(MAXX(FILTER(_t, [@n] >= 100), 'Development Indicators'[Year]), MAXX(FILTER(_t, [@n] > 0), 'Development Indicators'[Year])))
+		formatString: 0
+		displayFolder: 0 Data Years
+		lineageTag: 72a0fbc7-672e-4a36-bd33-13c94547d9f3
+
+	/// Year the electricity measures report. The selected year, or the latest with at least 100 countries reporting. Zeros are treated as missing.
+	measure 'Electricity Data Year' =
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Year]), "@n", CALCULATE(COUNT('Development Indicators'[Electric power consumption (kWh per capita)]), ALLEXCEPT('Development Indicators', 'Development Indicators'[Year]), 'Development Indicators'[Electric power consumption (kWh per capita)] > 0))
+			RETURN IF(HASONEVALUE('Development Indicators'[Year]), SELECTEDVALUE('Development Indicators'[Year]), COALESCE(MAXX(FILTER(_t, [@n] >= 100), 'Development Indicators'[Year]), MAXX(FILTER(_t, [@n] > 0), 'Development Indicators'[Year])))
+		formatString: 0
+		displayFolder: 0 Data Years
+		lineageTag: 29b86417-a32c-4fa0-aa79-045468eba415
+
+	/// Year the unemployment measures report. The selected year, or the latest with at least 100 countries reporting. Data starts in 1991.
+	measure 'Unemployment Data Year' =
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Year]), "@n", CALCULATE(COUNT('Development Indicators'[Unemployment (% of total labor force) (modeled ILO estimate)]), ALLEXCEPT('Development Indicators', 'Development Indicators'[Year])))
+			RETURN IF(HASONEVALUE('Development Indicators'[Year]), SELECTEDVALUE('Development Indicators'[Year]), COALESCE(MAXX(FILTER(_t, [@n] >= 100), 'Development Indicators'[Year]), MAXX(FILTER(_t, [@n] > 0), 'Development Indicators'[Year])))
+		formatString: 0
+		displayFolder: 0 Data Years
+		lineageTag: 04ba57ba-d0c4-4609-b42a-6062a653fe77
+
+	/// GDP in current US dollars for the GDP Data Year. Never added across years. Not adjusted for inflation.
+	measure 'Total GDP' =
+			VAR _y = [GDP Data Year]
+			RETURN CALCULATE(SUM('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = _y)
+		formatString: $#,##0
+		displayFolder: 1 Economy
+		lineageTag: 345cbac8-245b-4d9f-a042-adbe2cf9d297
+
+	/// Mean GDP of reporting countries in the GDP Data Year.
+	measure 'Average GDP per Country' =
+			VAR _y = [GDP Data Year]
+			RETURN CALCULATE(AVERAGE('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = _y)
+		formatString: $#,##0
+		displayFolder: 1 Economy
+		lineageTag: 902c7a29-9236-4579-9d35-243247664256
+
+	/// Middle country's GDP in the GDP Data Year. Less affected by the largest economies than the average.
+	measure 'Median GDP per Country' =
+			VAR _y = [GDP Data Year]
+			RETURN CALCULATE(MEDIAN('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = _y)
+		formatString: $#,##0
+		displayFolder: 1 Economy
+		lineageTag: 88e60c4f-9137-4e56-87b0-2d10d70449ab
+
+	/// Total GDP divided by estimated population, so large countries count for more. Use this for regions and the world.
+	measure 'GDP per Capita' =
+			VAR _y = [GDP Data Year]
+			VAR _t = CALCULATETABLE(FILTER('Development Indicators', 'Development Indicators'[GDP per capita (USD)] > 0), 'Development Indicators'[Year] = _y)
+			RETURN DIVIDE(SUMX(_t, 'Development Indicators'[GDP (USD)]), SUMX(_t, DIVIDE('Development Indicators'[GDP (USD)], 'Development Indicators'[GDP per capita (USD)])))
+		formatString: $#,##0
+		displayFolder: 1 Economy
+		lineageTag: 259f328d-7db7-48ef-aafa-a8790c00570b
+
+	/// Simple mean of country GDP per capita, every country counted equally.
+	measure 'Average GDP per Capita' =
+			VAR _y = [GDP Data Year]
+			RETURN CALCULATE(AVERAGE('Development Indicators'[GDP per capita (USD)]), 'Development Indicators'[Year] = _y)
+		formatString: $#,##0
+		displayFolder: 1 Economy
+		lineageTag: 83e493bd-7c72-4598-baa1-7323609e2a66
+
+	/// GDP per capita of the middle country.
+	measure 'Median GDP per Capita' =
+			VAR _y = [GDP Data Year]
+			RETURN CALCULATE(MEDIAN('Development Indicators'[GDP per capita (USD)]), 'Development Indicators'[Year] = _y)
+		formatString: $#,##0
+		displayFolder: 1 Economy
+		lineageTag: cd316fe0-6592-4d6d-acd8-4bc2ada9d27c
+
+	/// Previous year GDP, limited to countries that report in both years.
+	measure 'GDP Prior Year (Same Countries)' =
+			VAR _y = [GDP Data Year]
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Country Code]), "@c", CALCULATE(SUM('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = _y), "@p", CALCULATE(SUM('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = _y - 1))
+			RETURN SUMX(FILTER(_t, NOT ISBLANK([@c]) && NOT ISBLANK([@p])), [@p])
+		formatString: $#,##0
+		displayFolder: 1 Economy\Growth
+		lineageTag: ce101c95-7024-48e3-b0df-db4a39d44e51
+
+	/// GDP change on the previous year for countries that report in both years.
+	measure 'GDP YoY Change' =
+			VAR _y = [GDP Data Year]
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Country Code]), "@c", CALCULATE(SUM('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = _y), "@p", CALCULATE(SUM('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = _y - 1))
+			RETURN SUMX(FILTER(_t, NOT ISBLANK([@c]) && NOT ISBLANK([@p])), [@c] - [@p])
+		formatString: $#,##0
+		displayFolder: 1 Economy\Growth
+		lineageTag: 6fbca443-f076-4494-857c-90181376dac4
+
+	/// Nominal US dollar GDP growth on the previous year, same countries. Includes inflation and exchange rate effects, so it is not real growth.
+	measure 'GDP YoY %' = DIVIDE([GDP YoY Change], [GDP Prior Year (Same Countries)])
+		formatString: 0.0%
+		displayFolder: 1 Economy\Growth
+		lineageTag: df216c22-bba6-4ef5-8c11-ba885a90a62a
+
+	/// Average yearly nominal GDP growth over five years, countries that report at both ends.
+	measure 'GDP 5-Year CAGR' =
+			VAR _y = [GDP Data Year]
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Country Code]), "@c", CALCULATE(SUM('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = _y), "@p", CALCULATE(SUM('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = _y - 5))
+			VAR _b = FILTER(_t, NOT ISBLANK([@c]) && NOT ISBLANK([@p]))
+			VAR _r = DIVIDE(SUMX(_b, [@c]), SUMX(_b, [@p]))
+			RETURN IF(NOT ISBLANK(_r), POWER(_r, 1 / 5) - 1)
+		formatString: 0.0%
+		displayFolder: 1 Economy\Growth
+		lineageTag: 0fee4ab7-993a-4903-bc76-b7c6c4f97e13
+
+	/// Average yearly nominal GDP growth over ten years, countries that report at both ends.
+	measure 'GDP 10-Year CAGR' =
+			VAR _y = [GDP Data Year]
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Country Code]), "@c", CALCULATE(SUM('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = _y), "@p", CALCULATE(SUM('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = _y - 10))
+			VAR _b = FILTER(_t, NOT ISBLANK([@c]) && NOT ISBLANK([@p]))
+			VAR _r = DIVIDE(SUMX(_b, [@c]), SUMX(_b, [@p]))
+			RETURN IF(NOT ISBLANK(_r), POWER(_r, 1 / 10) - 1)
+		formatString: 0.0%
+		displayFolder: 1 Economy\Growth
+		lineageTag: 6839271e-4d0d-44a8-91c5-4566865c5d02
+
+	/// Average yearly nominal GDP growth from the first to the last selected year, countries that report at both ends. Blank when one year is selected.
+	measure 'GDP CAGR (Selected Period)' =
+			VAR _y = [GDP Data Year]
+			VAR _s = MIN('Development Indicators'[Year])
+			VAR _n = _y - _s
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Country Code]), "@c", CALCULATE(SUM('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = _y), "@p", CALCULATE(SUM('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = _s))
+			VAR _b = FILTER(_t, NOT ISBLANK([@c]) && NOT ISBLANK([@p]))
+			VAR _r = DIVIDE(SUMX(_b, [@c]), SUMX(_b, [@p]))
+			RETURN IF(_n > 0 && NOT ISBLANK(_r), POWER(_r, DIVIDE(1, _n)) - 1)
+		formatString: 0.0%
+		displayFolder: 1 Economy\Growth
+		lineageTag: c0ae137e-bdc9-4161-98bf-e706b1556eac
+
+	/// Nominal growth in population-weighted GDP per capita, countries that report in both years.
+	measure 'GDP per Capita YoY %' =
+			VAR _y = [GDP Data Year]
+			VAR _c = CALCULATETABLE(VALUES('Development Indicators'[Country Code]), 'Development Indicators'[Year] = _y, 'Development Indicators'[GDP per capita (USD)] > 0)
+			VAR _p = CALCULATETABLE(VALUES('Development Indicators'[Country Code]), 'Development Indicators'[Year] = _y - 1, 'Development Indicators'[GDP per capita (USD)] > 0)
+			VAR _both = INTERSECT(_c, _p)
+			VAR _now = CALCULATE([GDP per Capita], _both, 'Development Indicators'[Year] = _y)
+			VAR _prev = CALCULATE([GDP per Capita], _both, 'Development Indicators'[Year] = _y - 1)
+			RETURN DIVIDE(_now - _prev, _prev)
+		formatString: 0.0%
+		displayFolder: 1 Economy\Growth
+		lineageTag: 43c4d71a-d552-42cd-8638-6c76e2097a86
+
+	/// Share of the GDP of all reporting countries.
+	measure 'GDP Share of World %' = DIVIDE([Total GDP], CALCULATE([Total GDP], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup])))
+		formatString: 0.0%
+		displayFolder: 1 Economy\Share and Rank
+		lineageTag: abed1b35-e6bc-4f7c-94f5-27f78d2f2c5f
+
+	/// Share of the GDP of the region or regions the current countries belong to.
+	measure 'GDP Share of Region %' =
+			VAR _r = VALUES('Development Indicators'[Region])
+			RETURN DIVIDE([Total GDP], CALCULATE([Total GDP], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup]), _r))
+		formatString: 0.0%
+		displayFolder: 1 Economy\Share and Rank
+		lineageTag: e6089576-b7ce-4c2e-9de1-712b3efb2250
+
+	/// Country's position by GDP among all reporting countries, 1 is largest. Needs a single country.
+	measure 'GDP World Rank' =
+			VAR _v = [Total GDP]
+			VAR _w = CALCULATETABLE(ADDCOLUMNS(VALUES('Development Indicators'[Country Code]), "@v", [Total GDP]), REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup]))
+			RETURN IF(HASONEVALUE('Development Indicators'[Country Code]) && NOT ISBLANK(_v), COUNTROWS(FILTER(_w, [@v] > _v)) + 1)
+		formatString: 0
+		displayFolder: 1 Economy\Share and Rank
+		lineageTag: 7c9640d1-8773-49a8-af4c-92252069d15b
+
+	/// Country's position by GDP per capita among all reporting countries, 1 is highest. Needs a single country.
+	measure 'GDP per Capita World Rank' =
+			VAR _v = [Average GDP per Capita]
+			VAR _w = CALCULATETABLE(ADDCOLUMNS(VALUES('Development Indicators'[Country Code]), "@v", [Average GDP per Capita]), REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup]))
+			RETURN IF(HASONEVALUE('Development Indicators'[Country Code]) && NOT ISBLANK(_v), COUNTROWS(FILTER(_w, [@v] > _v)) + 1)
+		formatString: 0
+		displayFolder: 1 Economy\Share and Rank
+		lineageTag: 654be42a-3e94-43d2-92a3-c16ae35520e1
+
+	/// How much of the selected countries' GDP comes from the ten largest among them.
+	measure 'Top 10 Countries GDP Share %' =
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Country Code]), "@v", [Total GDP])
+			RETURN DIVIDE(SUMX(TOPN(10, _t, [@v], DESC), [@v]), [Total GDP])
+		formatString: 0.0%
+		displayFolder: 1 Economy\Share and Rank
+		lineageTag: 635e1ba7-12b8-47a6-85c6-5a99ae03defe
+
+	/// Name of the selected country with the highest GDP.
+	measure 'Largest Economy' =
+			VAR _t = FILTER(ADDCOLUMNS(VALUES('Development Indicators'[Country Name]), "@v", [Total GDP]), NOT ISBLANK([@v]))
+			RETURN MAXX(TOPN(1, _t, [@v], DESC), 'Development Indicators'[Country Name])
+		displayFolder: 1 Economy\Share and Rank
+		lineageTag: c39d0282-d8d7-49e4-85c0-110278edf6eb
+
+	/// GDP per capita as a multiple of the world figure. 1.00x equals the world.
+	measure 'GDP per Capita vs World' = DIVIDE([GDP per Capita], CALCULATE([GDP per Capita], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup])))
+		formatString: 0.00"x"
+		displayFolder: 1 Economy\Share and Rank
+		lineageTag: 1b19a9d8-ad7d-4f8f-aa55-7eceda5789dd
+
+	/// GDP divided by GDP per capita, because the source has no population column. Leaves out countries without GDP data.
+	measure 'Estimated Population' =
+			VAR _y = [GDP Data Year]
+			RETURN CALCULATE(SUMX('Development Indicators', DIVIDE('Development Indicators'[GDP (USD)], 'Development Indicators'[GDP per capita (USD)])), 'Development Indicators'[Year] = _y)
+		formatString: #,##0
+		displayFolder: 2 Population
+		lineageTag: 0429caa8-d161-43ec-8b3b-9ae7c213ceb8
+
+	/// Growth in estimated population, countries that report in both years.
+	measure 'Estimated Population YoY %' =
+			VAR _y = [GDP Data Year]
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Country Code]), "@c", CALCULATE([Estimated Population], 'Development Indicators'[Year] = _y), "@p", CALCULATE([Estimated Population], 'Development Indicators'[Year] = _y - 1))
+			VAR _b = FILTER(_t, NOT ISBLANK([@c]) && NOT ISBLANK([@p]))
+			RETURN DIVIDE(SUMX(_b, [@c] - [@p]), SUMX(_b, [@p]))
+		formatString: 0.00%
+		displayFolder: 2 Population
+		lineageTag: b5111b7f-61ec-45bf-936b-e521babb468f
+
+	/// Share of estimated world population. Compare with GDP Share of World %.
+	measure 'Population Share of World %' = DIVIDE([Estimated Population], CALCULATE([Estimated Population], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup])))
+		formatString: 0.0%
+		displayFolder: 2 Population
+		lineageTag: 76cc644e-45e9-4b93-a0a6-ae8bf3941400
+
+	/// People per sq. km for the selected area as a whole: estimated population divided by the land area it implies.
+	measure 'Population Density' =
+			VAR _y = [Population Density Data Year]
+			VAR _t = CALCULATETABLE(ADDCOLUMNS(FILTER('Development Indicators', 'Development Indicators'[Population density (people per sq. km of land area)] > 0 && 'Development Indicators'[GDP per capita (USD)] > 0), "@p", DIVIDE('Development Indicators'[GDP (USD)], 'Development Indicators'[GDP per capita (USD)])), 'Development Indicators'[Year] = _y)
+			RETURN DIVIDE(SUMX(_t, [@p]), SUMX(_t, DIVIDE([@p], 'Development Indicators'[Population density (people per sq. km of land area)])))
+		formatString: #,##0.0
+		displayFolder: 2 Population
+		lineageTag: 4d23b61b-fe31-448a-9427-abcd5ae9a66a
+
+	/// People per sq. km in the middle country. The average is distorted by city states such as Macao and Monaco.
+	measure 'Median Population Density' =
+			VAR _y = [Population Density Data Year]
+			RETURN CALCULATE(MEDIAN('Development Indicators'[Population density (people per sq. km of land area)]), 'Development Indicators'[Year] = _y)
+		formatString: #,##0.0
+		displayFolder: 2 Population
+		lineageTag: cf8b17c2-9b69-4408-968f-b0e0f3667116
+
+	/// Births per 1,000 people, simple mean of countries.
+	measure 'Average Birth Rate' =
+			VAR _y = [Vital Rates Data Year]
+			RETURN CALCULATE(AVERAGE('Development Indicators'[Birth rate, crude (per 1,000 people)]), 'Development Indicators'[Year] = _y)
+		formatString: 0.0
+		displayFolder: 2 Population
+		lineageTag: ce4e91c6-8b32-426b-8667-c902b0a442a1
+
+	/// Deaths per 1,000 people, simple mean of countries.
+	measure 'Average Death Rate' =
+			VAR _y = [Vital Rates Data Year]
+			RETURN CALCULATE(AVERAGE('Development Indicators'[Death rate, crude (per 1,000 people)]), 'Development Indicators'[Year] = _y)
+		formatString: 0.0
+		displayFolder: 2 Population
+		lineageTag: 1b08debf-dcb2-4f23-aa1e-8c817a8d48a8
+
+	/// Births per 1,000 people for the selected countries as a whole.
+	measure 'Birth Rate (Population Weighted)' =
+			VAR _y = [Vital Rates Data Year]
+			VAR _t = CALCULATETABLE(ADDCOLUMNS(FILTER('Development Indicators', NOT ISBLANK('Development Indicators'[Birth rate, crude (per 1,000 people)]) && 'Development Indicators'[GDP per capita (USD)] > 0), "@p", DIVIDE('Development Indicators'[GDP (USD)], 'Development Indicators'[GDP per capita (USD)])), 'Development Indicators'[Year] = _y)
+			RETURN DIVIDE(SUMX(_t, [@p] * 'Development Indicators'[Birth rate, crude (per 1,000 people)]), SUMX(_t, [@p]))
+		formatString: 0.0
+		displayFolder: 2 Population
+		lineageTag: 0b4551e5-3dbd-437e-9f8b-2a9b7af5222c
+
+	/// Deaths per 1,000 people for the selected countries as a whole.
+	measure 'Death Rate (Population Weighted)' =
+			VAR _y = [Vital Rates Data Year]
+			VAR _t = CALCULATETABLE(ADDCOLUMNS(FILTER('Development Indicators', NOT ISBLANK('Development Indicators'[Death rate, crude (per 1,000 people)]) && 'Development Indicators'[GDP per capita (USD)] > 0), "@p", DIVIDE('Development Indicators'[GDP (USD)], 'Development Indicators'[GDP per capita (USD)])), 'Development Indicators'[Year] = _y)
+			RETURN DIVIDE(SUMX(_t, [@p] * 'Development Indicators'[Death rate, crude (per 1,000 people)]), SUMX(_t, [@p]))
+		formatString: 0.0
+		displayFolder: 2 Population
+		lineageTag: 54c1d5b2-a487-4af0-818b-a96da933e6d2
+
+	/// Birth rate minus death rate per 1,000 people, simple mean of countries reporting both. Excludes migration.
+	measure 'Natural Increase Rate' =
+			VAR _y = [Vital Rates Data Year]
+			VAR _t = CALCULATETABLE(FILTER('Development Indicators', NOT ISBLANK('Development Indicators'[Birth rate, crude (per 1,000 people)]) && NOT ISBLANK('Development Indicators'[Death rate, crude (per 1,000 people)])), 'Development Indicators'[Year] = _y)
+			RETURN AVERAGEX(_t, 'Development Indicators'[Birth rate, crude (per 1,000 people)] - 'Development Indicators'[Death rate, crude (per 1,000 people)])
+		formatString: 0.0
+		displayFolder: 2 Population
+		lineageTag: fdf409ce-6ac1-4421-8f13-890579cb4acf
+
+	/// Life expectancy at birth in years, simple mean of countries.
+	measure 'Average Life Expectancy' =
+			VAR _y = [Life Expectancy Data Year]
+			RETURN CALCULATE(AVERAGE('Development Indicators'[Life expectancy at birth (years)]), 'Development Indicators'[Year] = _y)
+		formatString: 0.0
+		displayFolder: 3 Health
+		lineageTag: fb3f627e-9752-43d2-8d3b-0ca861971d29
+
+	/// Life expectancy in years weighted by estimated population.
+	measure 'Life Expectancy (Population Weighted)' =
+			VAR _y = [Life Expectancy Data Year]
+			VAR _t = CALCULATETABLE(ADDCOLUMNS(FILTER('Development Indicators', NOT ISBLANK('Development Indicators'[Life expectancy at birth (years)]) && 'Development Indicators'[GDP per capita (USD)] > 0), "@p", DIVIDE('Development Indicators'[GDP (USD)], 'Development Indicators'[GDP per capita (USD)])), 'Development Indicators'[Year] = _y)
+			RETURN DIVIDE(SUMX(_t, [@p] * 'Development Indicators'[Life expectancy at birth (years)]), SUMX(_t, [@p]))
+		formatString: 0.0
+		displayFolder: 3 Health
+		lineageTag: 38b6cd61-88be-4826-86d9-66e0dec996f2
+
+	/// Change in years of life on the previous year, mean of countries reporting both.
+	measure 'Life Expectancy YoY Change' =
+			VAR _y = [Life Expectancy Data Year]
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Country Code]), "@c", CALCULATE(AVERAGE('Development Indicators'[Life expectancy at birth (years)]), 'Development Indicators'[Year] = _y), "@p", CALCULATE(AVERAGE('Development Indicators'[Life expectancy at birth (years)]), 'Development Indicators'[Year] = _y - 1))
+			RETURN AVERAGEX(FILTER(_t, NOT ISBLANK([@c]) && NOT ISBLANK([@p])), [@c] - [@p])
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 3 Health
+		lineageTag: 0043ab67-1f54-44b9-89ab-1f2fdcfbc05d
+
+	/// Change in years of life over ten years, mean of countries reporting both.
+	measure 'Life Expectancy 10-Year Change' =
+			VAR _y = [Life Expectancy Data Year]
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Country Code]), "@c", CALCULATE(AVERAGE('Development Indicators'[Life expectancy at birth (years)]), 'Development Indicators'[Year] = _y), "@p", CALCULATE(AVERAGE('Development Indicators'[Life expectancy at birth (years)]), 'Development Indicators'[Year] = _y - 10))
+			RETURN AVERAGEX(FILTER(_t, NOT ISBLANK([@c]) && NOT ISBLANK([@p])), [@c] - [@p])
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 3 Health
+		lineageTag: 54e1e34a-9ba7-4171-9acd-f8588cfe9465
+
+	/// Years above or below the world country average.
+	measure 'Life Expectancy Gap to World' =
+			VAR _v = [Average Life Expectancy]
+			RETURN IF(NOT ISBLANK(_v), _v - CALCULATE([Average Life Expectancy], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup])))
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 3 Health
+		lineageTag: 3445750a-34c8-4f39-a941-fc374989c697
+
+	/// Selected country with the longest life expectancy.
+	measure 'Highest Life Expectancy Country' =
+			VAR _t = FILTER(ADDCOLUMNS(VALUES('Development Indicators'[Country Name]), "@v", [Average Life Expectancy]), NOT ISBLANK([@v]))
+			RETURN MAXX(TOPN(1, _t, [@v], DESC), 'Development Indicators'[Country Name])
+		displayFolder: 3 Health
+		lineageTag: ed1c54a4-f5f7-46bb-9a7c-b2b02c918634
+
+	/// Selected country with the shortest life expectancy.
+	measure 'Lowest Life Expectancy Country' =
+			VAR _t = FILTER(ADDCOLUMNS(VALUES('Development Indicators'[Country Name]), "@v", [Average Life Expectancy]), NOT ISBLANK([@v]))
+			RETURN MAXX(TOPN(1, _t, [@v], ASC), 'Development Indicators'[Country Name])
+		displayFolder: 3 Health
+		lineageTag: eec9eaec-e8fc-4fcc-934c-69a679908f99
+
+	/// Infant deaths per 1,000 live births, simple mean of countries.
+	measure 'Average Infant Mortality Rate' =
+			VAR _y = [Infant Mortality Data Year]
+			RETURN CALCULATE(AVERAGE('Development Indicators'[Infant mortality rate (per 1,000 live births)]), 'Development Indicators'[Year] = _y)
+		formatString: 0.0
+		displayFolder: 3 Health
+		lineageTag: 73782168-2671-4a97-be10-154bc438c643
+
+	/// Infant deaths per 1,000 live births weighted by estimated births. Uses the latest year that also has birth rates when several years are selected.
+	measure 'Infant Mortality Rate (Births Weighted)' =
+			VAR _y = MIN([Infant Mortality Data Year], [Vital Rates Data Year])
+			VAR _t = CALCULATETABLE(ADDCOLUMNS(FILTER('Development Indicators', NOT ISBLANK('Development Indicators'[Infant mortality rate (per 1,000 live births)]) && NOT ISBLANK('Development Indicators'[Birth rate, crude (per 1,000 people)]) && 'Development Indicators'[GDP per capita (USD)] > 0), "@b", DIVIDE('Development Indicators'[GDP (USD)], 'Development Indicators'[GDP per capita (USD)]) * 'Development Indicators'[Birth rate, crude (per 1,000 people)]), 'Development Indicators'[Year] = _y)
+			RETURN DIVIDE(SUMX(_t, [@b] * 'Development Indicators'[Infant mortality rate (per 1,000 live births)]), SUMX(_t, [@b]))
+		formatString: 0.0
+		displayFolder: 3 Health
+		lineageTag: af352d6f-caef-4924-82e1-4a77c371cf25
+
+	/// Change in the average rate over ten years, countries reporting both. Negative is an improvement.
+	measure 'Infant Mortality 10-Year % Change' =
+			VAR _y = [Infant Mortality Data Year]
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Country Code]), "@c", CALCULATE(AVERAGE('Development Indicators'[Infant mortality rate (per 1,000 live births)]), 'Development Indicators'[Year] = _y), "@p", CALCULATE(AVERAGE('Development Indicators'[Infant mortality rate (per 1,000 live births)]), 'Development Indicators'[Year] = _y - 10))
+			VAR _b = FILTER(_t, NOT ISBLANK([@c]) && NOT ISBLANK([@p]))
+			RETURN DIVIDE(SUMX(_b, [@c] - [@p]), SUMX(_b, [@p]))
+		formatString: 0.0%
+		displayFolder: 3 Health
+		lineageTag: 564f83bf-66ca-454d-bcaa-a6baea355fdc
+
+	/// Share of people using the internet, simple mean of countries.
+	measure 'Average Internet Usage %' =
+			VAR _y = [Internet Data Year]
+			RETURN DIVIDE(CALCULATE(AVERAGE('Development Indicators'[Individuals using the Internet (% of population)]), 'Development Indicators'[Year] = _y), 100)
+		formatString: 0.0%
+		displayFolder: 4 Digital and Energy
+		lineageTag: d1e09acb-6e64-4644-8097-eb782e066bbf
+
+	/// Share of all people in the selected countries who use the internet.
+	measure 'Internet Usage % (Population Weighted)' =
+			VAR _y = [Internet Data Year]
+			VAR _t = CALCULATETABLE(ADDCOLUMNS(FILTER('Development Indicators', NOT ISBLANK('Development Indicators'[Individuals using the Internet (% of population)]) && 'Development Indicators'[GDP per capita (USD)] > 0), "@p", DIVIDE('Development Indicators'[GDP (USD)], 'Development Indicators'[GDP per capita (USD)])), 'Development Indicators'[Year] = _y)
+			RETURN DIVIDE(SUMX(_t, [@p] * 'Development Indicators'[Individuals using the Internet (% of population)]), 100 * SUMX(_t, [@p]))
+		formatString: 0.0%
+		displayFolder: 4 Digital and Energy
+		lineageTag: e79eeabf-1ab1-498e-b040-012897fb2d39
+
+	/// Estimated population times internet usage, for countries reporting both.
+	measure 'Estimated Internet Users' =
+			VAR _y = [Internet Data Year]
+			RETURN CALCULATE(SUMX('Development Indicators', DIVIDE('Development Indicators'[GDP (USD)], 'Development Indicators'[GDP per capita (USD)]) * 'Development Indicators'[Individuals using the Internet (% of population)] / 100), 'Development Indicators'[Year] = _y)
+		formatString: #,##0
+		displayFolder: 4 Digital and Energy
+		lineageTag: 73c885ba-8b5f-46d9-969f-b901836bcb05
+
+	/// Percentage point change on the previous year, mean of countries reporting both.
+	measure 'Internet Usage YoY Change (pp)' =
+			VAR _y = [Internet Data Year]
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Country Code]), "@c", CALCULATE(AVERAGE('Development Indicators'[Individuals using the Internet (% of population)]), 'Development Indicators'[Year] = _y), "@p", CALCULATE(AVERAGE('Development Indicators'[Individuals using the Internet (% of population)]), 'Development Indicators'[Year] = _y - 1))
+			RETURN AVERAGEX(FILTER(_t, NOT ISBLANK([@c]) && NOT ISBLANK([@p])), [@c] - [@p])
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 4 Digital and Energy
+		lineageTag: f2b673f4-c95c-4dd6-a846-134b7e67b899
+
+	/// Number of countries where more than half the people use the internet.
+	measure 'Countries Above 50% Internet Usage' =
+			VAR _y = [Internet Data Year]
+			RETURN CALCULATE(COUNTROWS('Development Indicators'), 'Development Indicators'[Year] = _y, KEEPFILTERS('Development Indicators'[Individuals using the Internet (% of population)] > 50))
+		formatString: 0
+		displayFolder: 4 Digital and Energy
+		lineageTag: fd649bee-5e86-43df-8f88-d9599398232e
+
+	/// kWh per person, simple mean of countries. Zeros are treated as missing. Data ends in 2014.
+	measure 'Average Electricity Use per Capita' =
+			VAR _y = [Electricity Data Year]
+			RETURN CALCULATE(AVERAGE('Development Indicators'[Electric power consumption (kWh per capita)]), 'Development Indicators'[Year] = _y, KEEPFILTERS('Development Indicators'[Electric power consumption (kWh per capita)] > 0))
+		formatString: #,##0
+		displayFolder: 4 Digital and Energy
+		lineageTag: e7a43795-3f46-4a5d-8acd-b43e7b87c4e5
+
+	/// kWh per person for the selected countries as a whole. Data ends in 2014.
+	measure 'Electricity Use per Capita (Population Weighted)' =
+			VAR _y = [Electricity Data Year]
+			VAR _t = CALCULATETABLE(ADDCOLUMNS(FILTER('Development Indicators', 'Development Indicators'[Electric power consumption (kWh per capita)] > 0 && 'Development Indicators'[GDP per capita (USD)] > 0), "@p", DIVIDE('Development Indicators'[GDP (USD)], 'Development Indicators'[GDP per capita (USD)])), 'Development Indicators'[Year] = _y)
+			RETURN DIVIDE(SUMX(_t, [@p] * 'Development Indicators'[Electric power consumption (kWh per capita)]), SUMX(_t, [@p]))
+		formatString: #,##0
+		displayFolder: 4 Digital and Energy
+		lineageTag: 5a5a8139-bbaf-4469-be9e-a036b28eb1f8
+
+	/// Estimated population times kWh per person, in terawatt hours, for countries reporting both.
+	measure 'Estimated Electricity Consumption (TWh)' =
+			VAR _y = [Electricity Data Year]
+			RETURN CALCULATE(SUMX('Development Indicators', DIVIDE('Development Indicators'[GDP (USD)], 'Development Indicators'[GDP per capita (USD)]) * 'Development Indicators'[Electric power consumption (kWh per capita)]), 'Development Indicators'[Year] = _y, KEEPFILTERS('Development Indicators'[Electric power consumption (kWh per capita)] > 0)) / 1000000000
+		formatString: #,##0.0
+		displayFolder: 4 Digital and Energy
+		lineageTag: b9d4a35d-8e5c-4f2a-adae-127398198284
+
+	/// Share of the labour force without work, simple mean of countries. Modelled ILO estimate.
+	measure 'Average Unemployment Rate' =
+			VAR _y = [Unemployment Data Year]
+			RETURN DIVIDE(CALCULATE(AVERAGE('Development Indicators'[Unemployment (% of total labor force) (modeled ILO estimate)]), 'Development Indicators'[Year] = _y), 100)
+		formatString: 0.0%
+		displayFolder: 5 Jobs
+		lineageTag: b5097588-830f-4fd6-b7cd-c77c8f65750b
+
+	/// Unemployment weighted by estimated population. An approximation, because the source has no labour force size.
+	measure 'Unemployment Rate (Population Weighted)' =
+			VAR _y = [Unemployment Data Year]
+			VAR _t = CALCULATETABLE(ADDCOLUMNS(FILTER('Development Indicators', NOT ISBLANK('Development Indicators'[Unemployment (% of total labor force) (modeled ILO estimate)]) && 'Development Indicators'[GDP per capita (USD)] > 0), "@p", DIVIDE('Development Indicators'[GDP (USD)], 'Development Indicators'[GDP per capita (USD)])), 'Development Indicators'[Year] = _y)
+			RETURN DIVIDE(SUMX(_t, [@p] * 'Development Indicators'[Unemployment (% of total labor force) (modeled ILO estimate)]), 100 * SUMX(_t, [@p]))
+		formatString: 0.0%
+		displayFolder: 5 Jobs
+		lineageTag: 64d09e6e-d93c-4403-b1c1-a37395dd4935
+
+	/// Percentage point change on the previous year, mean of countries reporting both. Negative is an improvement.
+	measure 'Unemployment YoY Change (pp)' =
+			VAR _y = [Unemployment Data Year]
+			VAR _t = ADDCOLUMNS(VALUES('Development Indicators'[Country Code]), "@c", CALCULATE(AVERAGE('Development Indicators'[Unemployment (% of total labor force) (modeled ILO estimate)]), 'Development Indicators'[Year] = _y), "@p", CALCULATE(AVERAGE('Development Indicators'[Unemployment (% of total labor force) (modeled ILO estimate)]), 'Development Indicators'[Year] = _y - 1))
+			RETURN AVERAGEX(FILTER(_t, NOT ISBLANK([@c]) && NOT ISBLANK([@p])), [@c] - [@p])
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 5 Jobs
+		lineageTag: 7ce52328-9e42-4dd8-ac0c-3f466213ffaa
+
+	/// Number of countries with unemployment over 10%.
+	measure 'Countries Above 10% Unemployment' =
+			VAR _y = [Unemployment Data Year]
+			RETURN CALCULATE(COUNTROWS('Development Indicators'), 'Development Indicators'[Year] = _y, KEEPFILTERS('Development Indicators'[Unemployment (% of total labor force) (modeled ILO estimate)] > 10))
+		formatString: 0
+		displayFolder: 5 Jobs
+		lineageTag: 7bc43efe-48b6-49b1-b0b9-4d76d669352c
+
+	/// Selected country with the highest unemployment rate.
+	measure 'Highest Unemployment Country' =
+			VAR _t = FILTER(ADDCOLUMNS(VALUES('Development Indicators'[Country Name]), "@v", [Average Unemployment Rate]), NOT ISBLANK([@v]))
+			RETURN MAXX(TOPN(1, _t, [@v], DESC), 'Development Indicators'[Country Name])
+		displayFolder: 5 Jobs
+		lineageTag: fc4c4019-849b-43ce-9e6f-168674aef370
+
+	/// Countries and territories in the selection, whether or not they have data.
+	measure 'Number of Countries' = DISTINCTCOUNT('Development Indicators'[Country Code])
+		formatString: 0
+		displayFolder: 6 Data Coverage
+		lineageTag: 6993e671-b013-42c7-a128-28dc3c7d285b
+
+	/// Countries with a GDP value in the GDP Data Year.
+	measure 'Countries Reporting GDP' =
+			VAR _y = [GDP Data Year]
+			RETURN CALCULATE(COUNT('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = _y)
+		formatString: 0
+		displayFolder: 6 Data Coverage
+		lineageTag: db8c90a9-a8e7-461b-ac4c-b6c0e4d18ede
+
+	/// Countries with a value in the Life Expectancy Data Year.
+	measure 'Countries Reporting Life Expectancy' =
+			VAR _y = [Life Expectancy Data Year]
+			RETURN CALCULATE(COUNT('Development Indicators'[Life expectancy at birth (years)]), 'Development Indicators'[Year] = _y)
+		formatString: 0
+		displayFolder: 6 Data Coverage
+		lineageTag: deef8664-7fc1-4406-ab17-ed74b85d0373
+
+	/// Countries with a value in the Infant Mortality Data Year.
+	measure 'Countries Reporting Infant Mortality' =
+			VAR _y = [Infant Mortality Data Year]
+			RETURN CALCULATE(COUNT('Development Indicators'[Infant mortality rate (per 1,000 live births)]), 'Development Indicators'[Year] = _y)
+		formatString: 0
+		displayFolder: 6 Data Coverage
+		lineageTag: d20085c6-df58-4cad-98ae-a7986c6cdb52
+
+	/// Countries with a value in the Internet Data Year.
+	measure 'Countries Reporting Internet Usage' =
+			VAR _y = [Internet Data Year]
+			RETURN CALCULATE(COUNT('Development Indicators'[Individuals using the Internet (% of population)]), 'Development Indicators'[Year] = _y)
+		formatString: 0
+		displayFolder: 6 Data Coverage
+		lineageTag: b5acbeb0-cdbd-4680-be65-bd632d6147f1
+
+	/// Countries with a value above zero in the Electricity Data Year.
+	measure 'Countries Reporting Electricity Use' =
+			VAR _y = [Electricity Data Year]
+			RETURN CALCULATE(COUNT('Development Indicators'[Electric power consumption (kWh per capita)]), 'Development Indicators'[Year] = _y, KEEPFILTERS('Development Indicators'[Electric power consumption (kWh per capita)] > 0))
+		formatString: 0
+		displayFolder: 6 Data Coverage
+		lineageTag: 0dc62105-e088-4cab-bc9e-d60b0ee16077
+
+	/// Countries with a value in the Unemployment Data Year.
+	measure 'Countries Reporting Unemployment' =
+			VAR _y = [Unemployment Data Year]
+			RETURN CALCULATE(COUNT('Development Indicators'[Unemployment (% of total labor force) (modeled ILO estimate)]), 'Development Indicators'[Year] = _y)
+		formatString: 0
+		displayFolder: 6 Data Coverage
+		lineageTag: 7003559e-642a-44b2-8985-6fda83bf1091
+
+	/// Share of selected countries that report GDP in the GDP Data Year.
+	measure 'GDP Coverage %' = DIVIDE([Countries Reporting GDP], [Number of Countries])
+		formatString: 0.0%
+		displayFolder: 6 Data Coverage
+		lineageTag: ab94a4da-4ef5-4e53-a27e-d7900d6283f6
+
+	/// Share of the ten indicator columns that are filled across all selected rows. Zero electricity counts as missing.
+	measure 'Data Completeness %' =
+			VAR _f = COUNT('Development Indicators'[Birth rate, crude (per 1,000 people)]) + COUNT('Development Indicators'[Death rate, crude (per 1,000 people)]) + CALCULATE(COUNT('Development Indicators'[Electric power consumption (kWh per capita)]), KEEPFILTERS('Development Indicators'[Electric power consumption (kWh per capita)] > 0)) + COUNT('Development Indicators'[GDP (USD)]) + COUNT('Development Indicators'[GDP per capita (USD)]) + COUNT('Development Indicators'[Individuals using the Internet (% of population)]) + COUNT('Development Indicators'[Infant mortality rate (per 1,000 live births)]) + COUNT('Development Indicators'[Life expectancy at birth (years)]) + COUNT('Development Indicators'[Population density (people per sq. km of land area)]) + COUNT('Development Indicators'[Unemployment (% of total labor force) (modeled ILO estimate)])
+			RETURN DIVIDE(_f, 10 * COUNTROWS('Development Indicators'))
+		formatString: 0.0%
+		displayFolder: 6 Data Coverage
+		lineageTag: 26bc7bfb-7178-442e-a2d0-83adb3678a72
+
+	/// Name of the country chosen, or a prompt when more than one is in the selection.
+	measure 'Selected Country' = SELECTEDVALUE('Development Indicators'[Country Name], "Choose one country")
+		displayFolder: 7 Country Comparison
+		lineageTag: 8fa6c663-326f-49e3-845d-999fb7401be6
+
+	/// Region and income group of the chosen country.
+	measure 'Selected Country Group' = IF(HASONEVALUE('Development Indicators'[Country Name]), SELECTEDVALUE('Development Indicators'[Region]) & "  |  " & SELECTEDVALUE('Development Indicators'[IncomeGroup]))
+		displayFolder: 7 Country Comparison
+		lineageTag: 279f2720-bfd3-490d-9110-152217d50a7f
+
+	/// GDP per capita of the whole region the selected country belongs to, weighted by estimated population.
+	measure 'GDP per Capita (Region)' =
+			VAR _r = VALUES('Development Indicators'[Region])
+			RETURN CALCULATE([GDP per Capita], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup]), _r)
+		formatString: $#,##0
+		displayFolder: 7 Country Comparison
+		lineageTag: 01bf59dd-48bd-4ed9-97b2-d306c2a476fe
+
+	/// GDP per capita of all reporting countries, weighted by estimated population. Ignores country, region and income group filters.
+	measure 'GDP per Capita (World)' = CALCULATE([GDP per Capita], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup]))
+		formatString: $#,##0
+		displayFolder: 7 Country Comparison
+		lineageTag: deb45926-365f-4d49-9a00-c3fc525cdc57
+
+	/// Simple country average for the selected country's region.
+	measure 'Life Expectancy (Region)' =
+			VAR _r = VALUES('Development Indicators'[Region])
+			RETURN CALCULATE([Average Life Expectancy], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup]), _r)
+		formatString: 0.0
+		displayFolder: 7 Country Comparison
+		lineageTag: 7e012eef-9bb1-43c7-be33-584308c1ef56
+
+	/// Simple average of all reporting countries. Ignores country, region and income group filters.
+	measure 'Life Expectancy (World)' = CALCULATE([Average Life Expectancy], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup]))
+		formatString: 0.0
+		displayFolder: 7 Country Comparison
+		lineageTag: 5380b1e9-4502-465e-9386-34ceb444ba81
+
+	/// Simple country average for the selected country's region, per 1,000 live births.
+	measure 'Infant Mortality Rate (Region)' =
+			VAR _r = VALUES('Development Indicators'[Region])
+			RETURN CALCULATE([Average Infant Mortality Rate], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup]), _r)
+		formatString: 0.0
+		displayFolder: 7 Country Comparison
+		lineageTag: a6a36365-fae9-417e-855b-5aa9f015d15e
+
+	/// Simple average of all reporting countries, per 1,000 live births.
+	measure 'Infant Mortality Rate (World)' = CALCULATE([Average Infant Mortality Rate], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup]))
+		formatString: 0.0
+		displayFolder: 7 Country Comparison
+		lineageTag: e94e1f7c-45f2-46f9-8af9-6e784d3a786a
+
+	/// Simple country average for the selected country's region.
+	measure 'Internet Usage % (Region)' =
+			VAR _r = VALUES('Development Indicators'[Region])
+			RETURN CALCULATE([Average Internet Usage %], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup]), _r)
+		formatString: 0.0%
+		displayFolder: 7 Country Comparison
+		lineageTag: 85382cde-6725-4e4e-9061-528091944aae
+
+	/// Simple average of all reporting countries.
+	measure 'Internet Usage % (World)' = CALCULATE([Average Internet Usage %], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup]))
+		formatString: 0.0%
+		displayFolder: 7 Country Comparison
+		lineageTag: 60a5dafa-ead6-4ea8-825f-febe28861350
+
+	/// Simple country average for the selected country's region.
+	measure 'Unemployment Rate (Region)' =
+			VAR _r = VALUES('Development Indicators'[Region])
+			RETURN CALCULATE([Average Unemployment Rate], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup]), _r)
+		formatString: 0.0%
+		displayFolder: 7 Country Comparison
+		lineageTag: 32169d65-4786-410f-822b-0f1bcd6b3e0c
+
+	/// Simple average of all reporting countries.
+	measure 'Unemployment Rate (World)' = CALCULATE([Average Unemployment Rate], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup]))
+		formatString: 0.0%
+		displayFolder: 7 Country Comparison
+		lineageTag: b8690ef5-49eb-4899-b28f-490b2686e5da
+
+	/// GDP rank written with the number of countries that reported that year, for example 29 of 183.
+	measure 'GDP World Rank Label' =
+			VAR _rank = [GDP World Rank]
+			VAR _n = CALCULATE([Countries Reporting GDP], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup]))
+			RETURN IF(NOT ISBLANK(_rank), _rank & " of " & _n)
+		displayFolder: 7 Country Comparison
+		lineageTag: f256a53c-8b1f-47f3-a20e-0ae7d3e60e59
+
+	/// Share of the GDP of all reporting countries in 1990.
+	measure 'GDP Share of World 1990' = DIVIDE(CALCULATE(SUM('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = 1990), CALCULATE(SUM('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = 1990, REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup])))
+		formatString: 0.0%
+		displayFolder: 1 Economy\Fixed Years
+		lineageTag: fec474eb-228d-44bf-b314-5b2420e7ec46
+
+	/// Share of the GDP of all reporting countries in 2018.
+	measure 'GDP Share of World 2018' = DIVIDE(CALCULATE(SUM('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = 2018), CALCULATE(SUM('Development Indicators'[GDP (USD)]), 'Development Indicators'[Year] = 2018, REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup])))
+		formatString: 0.0%
+		displayFolder: 1 Economy\Fixed Years
+		lineageTag: ba5b14a0-a4d7-42a6-9e3a-707d95f745fd
+
+	/// Average life expectancy of reporting countries in 1960.
+	measure 'Life Expectancy 1960' = CALCULATE(AVERAGE('Development Indicators'[Life expectancy at birth (years)]), 'Development Indicators'[Year] = 1960)
+		formatString: 0.0
+		displayFolder: 2 People\Fixed Years
+		lineageTag: 076b9181-7d88-4119-b7b3-5297f98c0b0f
+
+	/// Average life expectancy of reporting countries in 2017, the latest year with full coverage.
+	measure 'Life Expectancy 2017' = CALCULATE(AVERAGE('Development Indicators'[Life expectancy at birth (years)]), 'Development Indicators'[Year] = 2017)
+		formatString: 0.0
+		displayFolder: 2 People\Fixed Years
+		lineageTag: d734c271-1a31-434a-be17-fa8ab5ace5b3
+
+	/// Average infant deaths per 1,000 live births in 1990.
+	measure 'Infant Mortality 1990' = CALCULATE(AVERAGE('Development Indicators'[Infant mortality rate (per 1,000 live births)]), 'Development Indicators'[Year] = 1990)
+		formatString: 0.0
+		displayFolder: 2 People\Fixed Years
+		lineageTag: c4a1068f-2244-44ce-be54-2fda7850951b
+
+	/// Average infant deaths per 1,000 live births in 2018.
+	measure 'Infant Mortality 2018' = CALCULATE(AVERAGE('Development Indicators'[Infant mortality rate (per 1,000 live births)]), 'Development Indicators'[Year] = 2018)
+		formatString: 0.0
+		displayFolder: 2 People\Fixed Years
+		lineageTag: 885dbf15-2f1e-4af1-9d8e-503c47725f47
+
+	/// Countries where the crude death rate is higher than the crude birth rate in the Vital Rates Data Year.
+	measure 'Countries Deaths Exceed Births' =
+			VAR _y = [Vital Rates Data Year]
+			RETURN COUNTROWS(FILTER(CALCULATETABLE('Development Indicators', 'Development Indicators'[Year] = _y), 'Development Indicators'[Death rate, crude (per 1,000 people)] > 'Development Indicators'[Birth rate, crude (per 1,000 people)]))
+		formatString: 0
+		displayFolder: 2 People
+		lineageTag: f3a8640c-a5b1-4d43-8bf4-b6b87174686e
+
+	/// Years of life expectancy gained from 1960 to 2017.
+	measure 'Life Expectancy Gain Since 1960' = VAR _a = [Life Expectancy 1960] VAR _b = [Life Expectancy 2017] RETURN IF(NOT ISBLANK(_a) && NOT ISBLANK(_b), _b - _a)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 2 People\Fixed Years
+		lineageTag: 49a506df-28ec-415d-b127-3d43f26e256c
+
+	/// Average electricity use per person as a multiple of the low income group.
+	measure 'Electricity Times Low Income' = DIVIDE([Average Electricity Use per Capita], CALCULATE([Average Electricity Use per Capita], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup]), 'Development Indicators'[IncomeGroup] = "Low income"))
+		formatString: 0.0
+		displayFolder: 3 Connectivity
+		lineageTag: 767c9cfb-00ec-4cd5-b26e-bdc60f7197ca
+
+	/// GDP per person as a multiple of the low income group.
+	measure 'GDP per Capita Times Low Income' = DIVIDE([GDP per Capita], CALCULATE([GDP per Capita], REMOVEFILTERS('Development Indicators'[Country Name], 'Development Indicators'[Country Code], 'Development Indicators'[Region], 'Development Indicators'[IncomeGroup]), 'Development Indicators'[IncomeGroup] = "Low income"))
+		formatString: 0.0
+		displayFolder: 1 Economy
+		lineageTag: b51a69f3-6c70-40f6-b5b5-8498d3785bfd
+
+	/// Insight under the Total GDP chart on the Country Profile page.
+	measure 'Profile Note GDP' =
+			VAR _g = [Total GDP] VAR _y = [GDP Data Year] VAR _c = [GDP 10-Year CAGR]
+			VAR _who = IF(HASONEVALUE('Development Indicators'[Country Name]), SELECTEDVALUE('Development Indicators'[Country Name]), "The world")
+			RETURN IF(ISBLANK(_g), _who & " has no GDP figure for " & _y & ".",
+			  _who & " produced $" & FORMAT(_g / 1e9, "#,##0.0") & "bn in " & _y &
+			  IF(HASONEVALUE('Development Indicators'[Country Name]), ", ranked " & [GDP World Rank Label] & " economies", "") &
+			  IF(NOT ISBLANK(_c), ". Over ten years it grew " & FORMAT(_c, "0.0%") & " a year in US dollars.", "."))
+		displayFolder: 9 Profile Notes
+		lineageTag: 63fca8fe-a81b-4140-9361-039085dfccfa
+
+	measure 'Profile Note GDP per Capita' =
+			VAR _v = [GDP per Capita] VAR _w = [GDP per Capita (World)] VAR _y = [GDP Data Year]
+			RETURN IF(ISBLANK(_v), "No GDP per person figure for " & _y & ".",
+			  "Each person's share of output was $" & FORMAT(_v, "#,##0") & " in " & _y & ", " &
+			  IF(_v >= _w, FORMAT(DIVIDE(_v, _w), "0.0") & " times the world level of $" & FORMAT(_w, "#,##0") & ".",
+			     FORMAT(DIVIDE(_v, _w), "0%") & " of the world level of $" & FORMAT(_w, "#,##0") & "."))
+		displayFolder: 9 Profile Notes
+		lineageTag: 1211d2bb-3d16-4ee4-b807-2350b54a7936
+
+	measure 'Profile Note Life Expectancy' =
+			VAR _v = [Average Life Expectancy] VAR _gap = [Life Expectancy Gap to World] VAR _y = [Life Expectancy Data Year]
+			RETURN IF(ISBLANK(_v), "No life expectancy figure for " & _y & ".",
+			  "A baby born in " & _y & " could expect to live " & FORMAT(_v, "0.0") & " years, " &
+			  IF(ABS(_gap) < 0.05, "the same as the world average.", FORMAT(ABS(_gap), "0.0") & " years " & IF(_gap > 0, "above", "below") & " the world average."))
+		displayFolder: 9 Profile Notes
+		lineageTag: 3c1be820-de28-4f54-989e-e04b17dfb5fc
+
+	measure 'Profile Note Infant Mortality' =
+			VAR _v = [Average Infant Mortality Rate] VAR _ch = [Infant Mortality 10-Year % Change] VAR _y = [Infant Mortality Data Year]
+			RETURN IF(ISBLANK(_v), "No infant mortality figure for " & _y & ".",
+			  FORMAT(_v, "0.0") & " babies in every 1,000 died before their first birthday in " & _y &
+			  IF(ISBLANK(_ch), ".", ", " & IF(_ch <= 0, FORMAT(-_ch, "0%") & " fewer", FORMAT(_ch, "0%") & " more") & " than ten years earlier."))
+		displayFolder: 9 Profile Notes
+		lineageTag: fe9a94f0-d4f4-45d4-b7ef-3d573b814126
+
+	measure 'Profile Note Internet' =
+			VAR _v = [Average Internet Usage %] VAR _w = [Internet Usage % (World)] VAR _y = [Internet Data Year]
+			RETURN IF(ISBLANK(_v), "No internet use figure for " & _y & ".",
+			  FORMAT(_v, "0.0%") & " of people used the internet in " & _y & ", against " & FORMAT(_w, "0.0%") & " for the average country.")
+		displayFolder: 9 Profile Notes
+		lineageTag: a07bd18d-26df-43ab-9838-43e04f170dd0
+
+	measure 'Profile Note Unemployment' =
+			VAR _v = [Average Unemployment Rate] VAR _w = [Unemployment Rate (World)] VAR _y = [Unemployment Data Year]
+			RETURN IF(ISBLANK(_v), "No unemployment figure for " & _y & ".",
+			  FORMAT(_v, "0.0%") & " of the labour force was out of work in " & _y & ", " &
+			  IF(_v > _w, "above", "below") & " the " & FORMAT(_w, "0.0%") & " of the average country.")
+		displayFolder: 9 Profile Notes
+		lineageTag: b0615ad3-2e3a-46bc-907e-3e2a220f6d4e
+
+	column 'Country Name'
+		dataType: string
+		lineageTag: 8d2dba6b-9046-4f5e-bba2-7f708e675b0e
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Code'
+		dataType: string
+		lineageTag: 36fe5c10-b456-43f6-8c61-9a1c9d932467
+		summarizeBy: none
+		sourceColumn: Country Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 1bf6c9dd-fa3f-4ea1-9cae-9469a63bdf1b
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncomeGroup
+		dataType: string
+		lineageTag: 9f1378e0-d9e7-4b4f-83fd-7802d47d0ca4
+		summarizeBy: none
+		sourceColumn: IncomeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2393f99c-2531-4982-9b37-b12aa7fcfaec
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Birth rate, crude (per 1,000 people)'
+		dataType: double
+		lineageTag: c03ada18-307a-4a55-9df4-a0e781598ded
+		summarizeBy: none
+		sourceColumn: Birth rate, crude (per 1,000 people)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Death rate, crude (per 1,000 people)'
+		dataType: double
+		lineageTag: 18bb88ea-3ea7-4337-be7e-efd988099692
+		summarizeBy: none
+		sourceColumn: Death rate, crude (per 1,000 people)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Electric power consumption (kWh per capita)'
+		dataType: double
+		lineageTag: 1aa52268-9771-4f8b-8c3a-467cc3b55fc2
+		summarizeBy: none
+		sourceColumn: Electric power consumption (kWh per capita)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'GDP (USD)'
+		dataType: int64
+		formatString: 0
+		lineageTag: a39c5f00-895c-4318-bab3-3d01af539e7b
+		summarizeBy: none
+		sourceColumn: GDP (USD)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GDP per capita (USD)'
+		dataType: double
+		lineageTag: 4f7c7a32-1d87-4880-b551-2c29726d8f6d
+		summarizeBy: none
+		sourceColumn: GDP per capita (USD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Individuals using the Internet (% of population)'
+		dataType: double
+		lineageTag: d28de39e-c56f-4e8e-9baa-87aae17130ca
+		summarizeBy: none
+		sourceColumn: Individuals using the Internet (% of population)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Infant mortality rate (per 1,000 live births)'
+		dataType: double
+		lineageTag: d7efff30-d6cf-47ee-81f5-480de4fa6557
+		summarizeBy: none
+		sourceColumn: Infant mortality rate (per 1,000 live births)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Life expectancy at birth (years)'
+		dataType: double
+		lineageTag: 613e3839-c8ba-4c6c-851c-7f3c38c0568c
+		summarizeBy: none
+		sourceColumn: Life expectancy at birth (years)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Population density (people per sq. km of land area)'
+		dataType: double
+		lineageTag: 18af997e-fa03-4506-8342-4de8197b345a
+		summarizeBy: none
+		sourceColumn: Population density (people per sq. km of land area)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Unemployment (% of total labor force) (modeled ILO estimate)'
+		dataType: double
+		lineageTag: f28b05f0-62c3-4d75-9da3-565ee28b8514
+		summarizeBy: none
+		sourceColumn: Unemployment (% of total labor force) (modeled ILO estimate)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Development Indicators' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\BUSINESS-ANALSYT\Downloads\CY DATA\World economic indicator\WorldBank.xlsx"), null, true),
+				    #"Development Indicators_Sheet" = Source{[Item="Development Indicators",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Development Indicators_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Country Name", type text}, {"Country Code", type text}, {"Region", type text}, {"IncomeGroup", type text}, {"Year", Int64.Type}, {"Birth rate, crude (per 1,000 people)", type number}, {"Death rate, crude (per 1,000 people)", type number}, {"Electric power consumption (kWh per capita)", type number}, {"GDP (USD)", Int64.Type}, {"GDP per capita (USD)", type number}, {"Individuals using the Internet (% of population)", type number}, {"Infant mortality rate (per 1,000 live births)", type number}, {"Life expectancy at birth (years)", type number}, {"Population density (people per sq. km of land area)", type number}, {"Unemployment (% of total labor force) (modeled ILO estimate)", type number}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each true),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Filtered Rows", {"Birth rate, crude (per 1,000 people)"})
+				in
+				    #"Removed Errors"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

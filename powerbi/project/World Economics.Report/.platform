@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "World Economics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c0ecf35d-9229-43eb-8d9e-bfa8bc5a1ee9"
+  }
+}

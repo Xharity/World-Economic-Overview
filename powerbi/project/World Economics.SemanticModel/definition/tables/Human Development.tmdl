@@ -1,0 +1,283 @@
+/// UNDP Human Development data, one row per country and year from 1990 to 2021, with World Bank regions.
+table 'Human Development'
+	lineageTag: eb12e4e5-ac9e-4686-8d7c-124a125bf987
+
+	/// The selected year, or 2021 when none or several are selected.
+	measure 'HDI Year' = IF(HASONEVALUE('Human Development'[Year]), SELECTEDVALUE('Human Development'[Year]), 2021)
+		formatString: 0
+		displayFolder: 0 Year
+		lineageTag: 904d47d5-53a8-42ca-907c-7e47c52f6676
+
+	/// Average Human Development Index of reporting countries in the HDI Year. Every country counts equally.
+	measure 'Average HDI' = VAR _y = [HDI Year] RETURN CALCULATE(AVERAGE('Human Development'[HDI]), 'Human Development'[Year] = _y)
+		formatString: 0.000
+		displayFolder: 1 Development
+		lineageTag: 1a614bc9-ef72-4152-8d4b-40f6a605c00c
+
+	measure 'HDI 1990' = CALCULATE(AVERAGE('Human Development'[HDI]), 'Human Development'[Year] = 1990)
+		formatString: 0.000
+		displayFolder: 1 Development
+		lineageTag: 88ec0bbd-16f0-4d83-988c-3b910438026a
+
+	measure 'HDI 2021' = CALCULATE(AVERAGE('Human Development'[HDI]), 'Human Development'[Year] = 2021)
+		formatString: 0.000
+		displayFolder: 1 Development
+		lineageTag: 32bb07cb-ba07-40f5-a193-f1f32b186a48
+
+	/// HDI in 2021 less HDI in 1990, for countries with both years.
+	measure 'HDI Gain Since 1990' =
+			VAR _t = ADDCOLUMNS(VALUES('Human Development'[Country Code]), "@a", CALCULATE(AVERAGE('Human Development'[HDI]), 'Human Development'[Year] = 1990), "@b", CALCULATE(AVERAGE('Human Development'[HDI]), 'Human Development'[Year] = 2021))
+			VAR _f = FILTER(_t, NOT ISBLANK([@a]) && NOT ISBLANK([@b]))
+			RETURN IF(COUNTROWS(_f) > 0, AVERAGEX(_f, [@b] - [@a]))
+		formatString: +0.000;-0.000;0.000
+		displayFolder: 1 Development
+		lineageTag: 881b4253-0211-4e32-994b-91cada3a5541
+
+	measure 'Countries Reporting HDI' = VAR _y = [HDI Year] RETURN CALCULATE(COUNT('Human Development'[HDI]), 'Human Development'[Year] = _y)
+		formatString: 0
+		displayFolder: 1 Development
+		lineageTag: 43cd77d6-bb7e-4c75-9203-8d0bb15208d7
+
+	measure 'Countries Very High HDI' = VAR _y = [HDI Year] RETURN CALCULATE(COUNT('Human Development'[HDI]), 'Human Development'[Year] = _y, 'Human Development'[HDI Tier] = "Very high")
+		formatString: 0
+		displayFolder: 1 Development
+		lineageTag: f3a3fd14-7a5e-4773-b057-1e5b42fce332
+
+	/// Countries whose HDI was lower than in the year before.
+	measure 'Countries HDI Fell' =
+			VAR _y = [HDI Year]
+			VAR _t = ADDCOLUMNS(VALUES('Human Development'[Country Code]), "@c", CALCULATE(AVERAGE('Human Development'[HDI]), 'Human Development'[Year] = _y), "@p", CALCULATE(AVERAGE('Human Development'[HDI]), 'Human Development'[Year] = _y - 1))
+			RETURN COUNTROWS(FILTER(_t, NOT ISBLANK([@c]) && NOT ISBLANK([@p]) && [@c] < [@p])) + 0
+		formatString: 0
+		displayFolder: 1 Development
+		lineageTag: 7b4eca7f-8216-452c-b790-eff0a1d09c4d
+
+	/// Countries whose 2021 HDI was still below their 2019 level.
+	measure 'Countries Below 2019 HDI' =
+			VAR _t = ADDCOLUMNS(VALUES('Human Development'[Country Code]), "@c", CALCULATE(AVERAGE('Human Development'[HDI]), 'Human Development'[Year] = 2021), "@p", CALCULATE(AVERAGE('Human Development'[HDI]), 'Human Development'[Year] = 2019))
+			RETURN COUNTROWS(FILTER(_t, NOT ISBLANK([@c]) && NOT ISBLANK([@p]) && [@c] < [@p]))
+		formatString: 0
+		displayFolder: 1 Development
+		lineageTag: 1f199519-0861-4963-a352-ec5890587f3d
+
+	measure 'Average Schooling Years' = VAR _y = [HDI Year] RETURN CALCULATE(AVERAGE('Human Development'[Mean Schooling]), 'Human Development'[Year] = _y)
+		formatString: 0.0
+		displayFolder: 1 Development
+		lineageTag: 78a4549c-4a8a-4ad6-8e00-748d541963a4
+
+	measure 'Life Expectancy Women' = VAR _y = [HDI Year] RETURN CALCULATE(AVERAGE('Human Development'[Life Expectancy Female]), 'Human Development'[Year] = _y)
+		formatString: 0.0
+		displayFolder: 2 Gender
+		lineageTag: 1495a0ad-d3a8-422b-979e-ef137a1cd6f0
+
+	measure 'Life Expectancy Men' = VAR _y = [HDI Year] RETURN CALCULATE(AVERAGE('Human Development'[Life Expectancy Male]), 'Human Development'[Year] = _y)
+		formatString: 0.0
+		displayFolder: 2 Gender
+		lineageTag: 55eb94e3-f189-4a09-9da5-2a9ef09870c0
+
+	measure 'Labour Force Women %' = VAR _y = [HDI Year] RETURN DIVIDE(CALCULATE(AVERAGE('Human Development'[Labour Force Female]), 'Human Development'[Year] = _y), 100)
+		formatString: 0.0%
+		displayFolder: 2 Gender
+		lineageTag: e5a88868-df81-4dae-b135-d94a9141c3aa
+
+	measure 'Labour Force Men %' = VAR _y = [HDI Year] RETURN DIVIDE(CALCULATE(AVERAGE('Human Development'[Labour Force Male]), 'Human Development'[Year] = _y), 100)
+		formatString: 0.0%
+		displayFolder: 2 Gender
+		lineageTag: 48335a25-815c-4f34-8f64-e89d8c1daee6
+
+	measure 'Women in Parliament %' = VAR _y = [HDI Year] RETURN DIVIDE(CALCULATE(AVERAGE('Human Development'[Women in Parliament]), 'Human Development'[Year] = _y), 100)
+		formatString: 0.0%
+		displayFolder: 2 Gender
+		lineageTag: fa87e970-5e71-442d-843e-806272b00ba7
+
+	/// Average GNI per person for women, 2017 PPP dollars.
+	measure 'Income per Person Women' = VAR _y = [HDI Year] RETURN CALCULATE(AVERAGE('Human Development'[GNI per Capita Female]), 'Human Development'[Year] = _y)
+		formatString: $#,##0
+		displayFolder: 2 Gender
+		lineageTag: acb33ce6-9ebe-4b64-8309-8b5e579e3738
+
+	/// Average GNI per person for men, 2017 PPP dollars.
+	measure 'Income per Person Men' = VAR _y = [HDI Year] RETURN CALCULATE(AVERAGE('Human Development'[GNI per Capita Male]), 'Human Development'[Year] = _y)
+		formatString: $#,##0
+		displayFolder: 2 Gender
+		lineageTag: c54ca483-0eda-4dcf-b7ad-5ea5fb4cb9fe
+
+	/// Women's average income for every 100 dollars of men's average income.
+	measure 'Women Income per 100 Men' = DIVIDE([Income per Person Women], [Income per Person Men]) * 100
+		formatString: $0
+		displayFolder: 2 Gender
+		lineageTag: a5bec36e-3efe-42d6-a63c-59c7f444b0ae
+
+	/// Average Gender Inequality Index. 0 means equal outcomes for women and men; higher is more unequal.
+	measure 'Gender Inequality' = VAR _y = [HDI Year] RETURN CALCULATE(AVERAGE('Human Development'[Gender Inequality Index]), 'Human Development'[Year] = _y)
+		formatString: 0.000
+		displayFolder: 2 Gender
+		lineageTag: 65124121-4b2d-4fc7-bb46-71509998eeb3
+
+	/// Countries where girls can expect at least as many years of school as boys.
+	measure 'Countries Girls Expect More Schooling' = VAR _y = [HDI Year] RETURN COUNTROWS(FILTER(CALCULATETABLE('Human Development', 'Human Development'[Year] = _y), NOT ISBLANK('Human Development'[Expected Schooling Female]) && 'Human Development'[Expected Schooling Female] >= 'Human Development'[Expected Schooling Male]))
+		formatString: 0
+		displayFolder: 2 Gender
+		lineageTag: f13f846b-9849-4abc-8f43-b50e316695ff
+
+	measure 'Countries Reporting Schooling by Sex' = VAR _y = [HDI Year] RETURN COUNTROWS(FILTER(CALCULATETABLE('Human Development', 'Human Development'[Year] = _y), NOT ISBLANK('Human Development'[Expected Schooling Female]) && NOT ISBLANK('Human Development'[Expected Schooling Male])))
+		formatString: 0
+		displayFolder: 2 Gender
+		lineageTag: 3b4b9e9e-f01a-4a7a-89ed-611277d44607
+
+	column 'Country Code'
+		dataType: string
+		lineageTag: c50e8a6a-f74e-4793-b5f7-c7ccb7af1989
+		summarizeBy: none
+		sourceColumn: Country Code
+
+	column Country
+		dataType: string
+		lineageTag: 9bd4abe8-af98-4118-8fc0-d5c116663f25
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+	column Region
+		dataType: string
+		lineageTag: 29a6caee-6f87-4605-8139-0ad2b2d9e517
+		summarizeBy: none
+		sourceColumn: Region
+
+	column IncomeGroup
+		dataType: string
+		lineageTag: 803e406b-441e-40fb-b2b1-8f5e724054e9
+		summarizeBy: none
+		sourceColumn: IncomeGroup
+
+	column 'HDI Group 2021'
+		dataType: string
+		lineageTag: bbe473df-fb6d-4a08-ac1a-14f8b8d6e6bf
+		summarizeBy: none
+		sourceColumn: HDI Group 2021
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: c2a0a9c8-d890-46de-9e13-a24adcadeac0
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'HDI Tier'
+		dataType: string
+		lineageTag: c9d79d05-95ba-4324-9266-ccc2f2ff11f5
+		summarizeBy: none
+		sourceColumn: HDI Tier
+
+	column HDI
+		dataType: double
+		lineageTag: c863a40c-34b4-4a99-b876-22c82bef2c44
+		summarizeBy: none
+		sourceColumn: HDI
+
+	column 'Life Expectancy'
+		dataType: double
+		lineageTag: cbeb8124-d971-4a71-ac40-c252b2f95305
+		summarizeBy: none
+		sourceColumn: Life Expectancy
+
+	column 'Expected Schooling'
+		dataType: double
+		lineageTag: c8de7482-e52a-426b-928c-a10b9dc4bc71
+		summarizeBy: none
+		sourceColumn: Expected Schooling
+
+	column 'Mean Schooling'
+		dataType: double
+		lineageTag: 32302fac-8487-4b73-856e-e671d8881feb
+		summarizeBy: none
+		sourceColumn: Mean Schooling
+
+	column 'GNI per Capita'
+		dataType: double
+		lineageTag: cc565d8d-f5f7-4693-912c-d566579426fe
+		summarizeBy: none
+		sourceColumn: GNI per Capita
+
+	column 'Life Expectancy Female'
+		dataType: double
+		lineageTag: 149df660-e674-49fa-87f6-3fd3435508fd
+		summarizeBy: none
+		sourceColumn: Life Expectancy Female
+
+	column 'Life Expectancy Male'
+		dataType: double
+		lineageTag: 5b1e730b-bdcf-4cec-bfcc-e57d5254d39d
+		summarizeBy: none
+		sourceColumn: Life Expectancy Male
+
+	column 'Expected Schooling Female'
+		dataType: double
+		lineageTag: 4d40dc2c-9646-4c34-8f77-f4180a1e6c77
+		summarizeBy: none
+		sourceColumn: Expected Schooling Female
+
+	column 'Expected Schooling Male'
+		dataType: double
+		lineageTag: c84e8a7a-39c5-461b-b42f-fff7f51664c8
+		summarizeBy: none
+		sourceColumn: Expected Schooling Male
+
+	column 'Mean Schooling Female'
+		dataType: double
+		lineageTag: 26068755-f4b9-4328-b740-8f45f738c237
+		summarizeBy: none
+		sourceColumn: Mean Schooling Female
+
+	column 'Mean Schooling Male'
+		dataType: double
+		lineageTag: 7f41ec8a-b616-4487-acdf-cd8b2a5bff31
+		summarizeBy: none
+		sourceColumn: Mean Schooling Male
+
+	column 'GNI per Capita Female'
+		dataType: double
+		lineageTag: a6fec845-8023-440c-b660-8789369022da
+		summarizeBy: none
+		sourceColumn: GNI per Capita Female
+
+	column 'GNI per Capita Male'
+		dataType: double
+		lineageTag: a25d3056-822f-4b53-910a-3278c337f19f
+		summarizeBy: none
+		sourceColumn: GNI per Capita Male
+
+	column 'Gender Inequality Index'
+		dataType: double
+		lineageTag: a7af402b-d39b-4b4b-9b48-db872c26b7aa
+		summarizeBy: none
+		sourceColumn: Gender Inequality Index
+
+	column 'Women in Parliament'
+		dataType: double
+		lineageTag: 5b0ebc20-1bee-451e-aa84-c9297d119ba8
+		summarizeBy: none
+		sourceColumn: Women in Parliament
+
+	column 'Labour Force Female'
+		dataType: double
+		lineageTag: 748a01d1-8231-4a2c-84d9-1ea0ec1182f2
+		summarizeBy: none
+		sourceColumn: Labour Force Female
+
+	column 'Labour Force Male'
+		dataType: double
+		lineageTag: 16931ac7-3bd6-4933-875d-4a3e99aa8e2f
+		summarizeBy: none
+		sourceColumn: Labour Force Male
+
+	partition 'Human Development' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\BUSINESS-ANALSYT\Downloads\CY DATA\World economic indicator\hdi_long.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Country Code", type text}, {"Country", type text}, {"Region", type text}, {"IncomeGroup", type text}, {"HDI Group 2021", type text}, {"Year", Int64.Type}, {"HDI Tier", type text}, {"HDI", type number}, {"Life Expectancy", type number}, {"Expected Schooling", type number}, {"Mean Schooling", type number}, {"GNI per Capita", type number}, {"Life Expectancy Female", type number}, {"Life Expectancy Male", type number}, {"Expected Schooling Female", type number}, {"Expected Schooling Male", type number}, {"Mean Schooling Female", type number}, {"Mean Schooling Male", type number}, {"GNI per Capita Female", type number}, {"GNI per Capita Male", type number}, {"Gender Inequality Index", type number}, {"Women in Parliament", type number}, {"Labour Force Female", type number}, {"Labour Force Male", type number}}, "en-US")
+				in
+				    Typed
+

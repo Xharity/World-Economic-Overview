@@ -1,0 +1,63 @@
+{
+  "name": "WorldAtlas01.json",
+  "dataColors": [
+    "#3B3486",
+    "#0E8C79",
+    "#A9A3E6",
+    "#5FBFAE",
+    "#241F57",
+    "#D1495B",
+    "#6E66C9"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B1F3B",
+  "tableAccent": "#3B3486",
+  "textClasses": {
+    "label": {
+      "fontFace": "Aptos, 'Segoe UI', sans-serif",
+      "color": "#1B1F3B",
+      "fontSize": 12
+    },
+    "title": {
+      "fontFace": "Aptos, 'Segoe UI', sans-serif",
+      "color": "#1B1F3B",
+      "fontSize": 16
+    },
+    "callout": {
+      "fontFace": "Aptos, 'Segoe UI', sans-serif",
+      "color": "#1B1F3B",
+      "fontSize": 24
+    },
+    "header": {
+      "fontFace": "Aptos, 'Segoe UI', sans-serif",
+      "color": "#1B1F3B",
+      "fontSize": 12
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": true,
+            "background": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "foreground": {
+              "solid": {
+                "color": "#3A3F5C"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

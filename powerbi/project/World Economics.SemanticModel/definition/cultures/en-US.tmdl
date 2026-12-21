@@ -1,0 +1,262 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "development_indicators.country_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Development Indicators",
+			          "ConceptualProperty": "Country Name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Country": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "development_indicators.gdp_world_rank": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Development Indicators",
+			          "ConceptualProperty": "GDP World Rank"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "World rank": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "development_indicators.total_gdp": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Development Indicators",
+			          "ConceptualProperty": "Total GDP"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "GDP": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Total GDP": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "development_indicators.gdp_share_of_world_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Development Indicators",
+			          "ConceptualProperty": "GDP Share of World %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "World share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "development_indicators.gdp_per_capita": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Development Indicators",
+			          "ConceptualProperty": "GDP per Capita"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "GDP per person": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "development_indicators.gdp_10year_cagr": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Development Indicators",
+			          "ConceptualProperty": "GDP 10-Year CAGR"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "10-yr growth a year": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "development_indicators.average_life_expectancy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Development Indicators",
+			          "ConceptualProperty": "Average Life Expectancy"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Life expectancy": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Life expectancy (years)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "development_indicators.estimated_population": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Development Indicators",
+			          "ConceptualProperty": "Estimated Population"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Estimated population": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "development_indicators.gdp_yoy_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Development Indicators",
+			          "ConceptualProperty": "GDP YoY %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "GDP change on prior year": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "development_indicators.average_internet_usage_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Development Indicators",
+			          "ConceptualProperty": "Average Internet Usage %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Internet use": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "development_indicators.average_unemployment_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Development Indicators",
+			          "ConceptualProperty": "Average Unemployment Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Unemployment": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+
